@@ -19,11 +19,11 @@ public class MeepMeepTesting {
     private static double right = Math.toRadians(0);
     private static double up = Math.toRadians(90);
     private static double down = Math.toRadians(-90);
-    private static Vector2d rightHive = new Vector2d(60, -12);
-    private static Vector2d leftHive = new Vector2d(-60, -12);
+    private static Vector2d rightHive = new Vector2d(63, -12);
+    private static Vector2d leftHive = new Vector2d(-63, -10);
     private static Vector2d backFlower = new Vector2d(24, -50);
-    private static Vector2d rightFlower = new Vector2d(-63, -12);
-    private static Vector2d leftFlower = new Vector2d(-63, -12);
+    private static Vector2d rightFlower = new Vector2d(-50, -24);
+    private static Vector2d leftFlower = new Vector2d(-50, -24);
     private static Vector2d topFlower = new Vector2d(-63, -12);
 
     public static void main(String[] args) {
@@ -44,8 +44,13 @@ public class MeepMeepTesting {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(new Vector2d(60, 0), Math.toRadians(0)))
-                .lineToX(40)
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(rightHive, Math.toRadians(0)))
+                .strafeToLinearHeading(new Vector2d(leftFlower.x, -10), Math.toRadians(180))
+                .strafeTo(leftFlower)
+                // lower flower, start intake
+                .strafeTo(new Vector2d(leftFlower.x - 10, leftFlower.y))
+                .strafeTo(leftFlower)
+                // raise flower, stop intake
                 .build());
 
         meepMeep.setBackground(img)

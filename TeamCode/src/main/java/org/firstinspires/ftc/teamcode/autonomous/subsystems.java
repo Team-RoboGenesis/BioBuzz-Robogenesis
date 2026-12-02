@@ -187,6 +187,9 @@ public class subsystems {
     public static void startIntake() {
         intake.setPower(INTAKEPOWER);
     }
+    public static void stopIntake() {
+        intake.setPower(OFF);
+    }
 
     public static void alternateFlowerIntake() {
         if (rightFlowerIntake.getPosition() == armUpPos) {
