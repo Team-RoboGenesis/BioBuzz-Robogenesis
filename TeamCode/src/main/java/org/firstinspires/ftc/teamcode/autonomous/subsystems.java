@@ -162,6 +162,7 @@ public class subsystems {
 
         // 4. Iterate through detections to pull pose and ID data
         for (AprilTagDetection detection : currentDetections) {
+            // check for null metadata (detection failed)
             if (detection.metadata != null) {
                 detectedIDs.add(detection.id);
             }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.TeleOp;
 
+import static org.firstinspires.ftc.teamcode.autonomous.subsystems.sleep;
+
 import android.graphics.Color;
 import android.os.Build;
 
@@ -176,7 +178,7 @@ public class basicTeleOp extends OpMode {
         data.add(leftFlowerPositions);
         data.add(voltages);
         voltageSensor = hardwareMap.get(VoltageSensor.class, "Control Hub");
-        SimpleDateFormat formatter = new SimpleDateFormat("HH:mm:ss", Locale.US);
+        SimpleDateFormat formatter = new SimpleDateFormat("HH-mm-ss", Locale.US); // DO NOT USE COLONS IN THIS
         formattedTime = formatter.format(new Date());
         fileUtil.init(hardwareMap.appContext, "log " + formattedTime);
 
@@ -340,6 +342,7 @@ public class basicTeleOp extends OpMode {
             leftTransferServo.setPower(-trasferServoSpeed);
         } else if (gamepad2.left_bumper) {
             flywheelPidfEnabled = false;
+            targetRPM = 0;
         } else if (gamepad2.dpad_down) {
             rightFlowerIntake.setPosition(armDownPos);
             leftFlowerIntake.setPosition(armDownPos);
@@ -348,31 +351,36 @@ public class basicTeleOp extends OpMode {
             leftFlowerIntake.setPosition(armUpPos);
         } else if (gamepad2.right_stick_button) {
             String dataString = "";
+
+            // make data string
             for (List<Double> point : data) {
                 dataString += "\n" + point.stream()
                         .map(String::valueOf)
                         .collect(Collectors.joining(","));
             }
+
             fileUtil.overwriteFromIndex(dataString, 0);
-            telemetry.addLine("loaded file: " + formattedTime);
-            telemetry.addData("samples", times.size());
+
+            // add file data to telemetry
             try {
-                Thread.sleep(200);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                fileUtil.overwriteFromIndex(dataString, 0);
+                telemetry.addData("Log path", fileUtil.getFilePath());
+                telemetry.addData("Samples saved", times.size());
+            } catch (Exception e) {
+                telemetry.addData("SAVE FAILED", e.toString());
             }
+
+            sleep(2000);
+
             telemetry.update();
-            try {
-                Thread.sleep(3000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
+
+            sleep(3000);
         } else if (gamepad2.b) {
             intake.setPower(-INTAKEPOWER);
         } else if (!gamepad2.y) {
             rightTransferServo.setPower(OFF);
             leftTransferServo.setPower(OFF);
-        }
+        } // DO NOT PUT ANY LOGIC BELOW THIS, IT WILL NOT RUN
 
 //        turretTargetAngle -= gamepad2.right_stick_y / 2;
 
@@ -431,7 +439,7 @@ public class basicTeleOp extends OpMode {
             turretFlywheel.setPower(OFF);
         }
 
-        if (iterations % 10 == 0) {
+        if (iterations % 3 == 0) {
             RPMs.add(motorCurrentRPM);
             motorPowers.add(motorPower);
             voltages.add(voltageSensor.getVoltage());

@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.MecanumDrive;
 
-@Autonomous(name = "red really bad close auto")
+@Autonomous(name = "dynamic red auto")
 public class dynamicRedAuto extends LinearOpMode {
     // preset positions
     private double left = Math.toRadians(180);
