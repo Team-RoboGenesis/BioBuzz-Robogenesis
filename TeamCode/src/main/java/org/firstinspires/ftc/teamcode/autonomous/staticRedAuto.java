@@ -24,19 +24,27 @@ public class staticRedAuto extends LinearOpMode {
     private Vector2d leftFlower = new Vector2d(-50, -24);
     private Vector2d topFlower = new Vector2d(-63, -12);
 
+    private void add(Pose2d pose) {
+        telemetry.addData("position x", pose.position.x);
+        telemetry.addData("position y", pose.position.y);
+        telemetry.update();
+    }
     @Override
     public void runOpMode() throws InterruptedException {
         subsystems.initAuto(hardwareMap, "red");
         Pose2d beginPose = new Pose2d(63, -12, Math.toRadians(0));
         MecanumDrive drive = new MecanumDrive(hardwareMap, beginPose);
-
         // Auto pathing
         Action firstCycle = drive.actionBuilder(beginPose)
+                .stopAndAdd(() -> add(drive.localizer.getPose()))
                 // intake from flower
                 .strafeToLinearHeading(backFlower, Math.toRadians(-90))
+                .stopAndAdd(() -> add(drive.localizer.getPose()))
                 .stopAndAdd(subsystems::startIntake)
                 .stopAndAdd(subsystems::alternateFlowerIntake)
+                .stopAndAdd(() -> add(drive.localizer.getPose()))
                 .strafeTo(new Vector2d(backFlower.x, backFlower.y - 10))
+                .stopAndAdd(() -> add(drive.localizer.getPose()))
                 .strafeTo(backFlower)
                 .stopAndAdd(subsystems::stopIntake)
                 .stopAndAdd(subsystems::alternateFlowerIntake)
@@ -61,6 +69,9 @@ public class staticRedAuto extends LinearOpMode {
         waitForStart();
 
         // shoot
+        subsystems.startFlywheel();
+        subsystems.shoot();
+
         Actions.runBlocking(firstCycle);
 
         // wait until hive is up

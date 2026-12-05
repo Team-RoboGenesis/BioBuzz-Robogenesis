@@ -182,7 +182,7 @@ public class subsystems {
             lastTime = currentTime;
             sleep(10);
         }
-        sleep(2000);
+        sleep(4000); // TODO: change to 2000
     }
 
     public static void startIntake() {
@@ -200,6 +200,7 @@ public class subsystems {
             rightFlowerIntake.setPosition(armUpPos);
             leftFlowerIntake.setPosition(armUpPos);
         }
+        sleep(2000);
     }
 
     public static void shoot() {

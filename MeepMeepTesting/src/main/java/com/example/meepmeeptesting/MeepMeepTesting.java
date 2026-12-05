@@ -44,13 +44,13 @@ public class MeepMeepTesting {
                 .setConstraints(60, 60, Math.toRadians(180), Math.toRadians(180), 15)
                 .build();
 
-        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(rightHive, Math.toRadians(0)))
-                .strafeToLinearHeading(new Vector2d(leftFlower.x, -10), Math.toRadians(180))
-                .strafeTo(leftFlower)
-                // lower flower, start intake
-                .strafeTo(new Vector2d(leftFlower.x - 10, leftFlower.y))
-                .strafeTo(leftFlower)
-                // raise flower, stop intake
+        myBot.runAction(myBot.getDrive().actionBuilder(new Pose2d(63, -12, Math.toRadians(0)))
+                // intake from flower
+                .strafeToLinearHeading(backFlower, Math.toRadians(-90))
+                .strafeTo(new Vector2d(backFlower.x, backFlower.y - 10))
+                .strafeTo(backFlower)
+                // move to right hive for april tag check
+                .strafeToLinearHeading(rightHive, Math.toRadians(0))
                 .build());
 
         meepMeep.setBackground(img)
