@@ -429,12 +429,15 @@ public class basicTeleOp extends OpMode {
 
         double motorPower = 0;
         if (flywheelPidfEnabled) {
+            double temp = targetRPM;
+            targetRPM = targetRPM + 100 * (13 - voltageSensor.getVoltage());
             motorPower = flywheelPidf.tick(targetRPM, motorCurrentRPM, dt);
             telemetry.addData("attempted power", motorPower);
             motorPower = Math.max(OFF, Math.min(ON, motorPower));
             turretFlywheel.setPower(motorPower);
             telemetry.addData("target RPM", targetRPM);
             telemetry.addData("current power", motorPower);
+            targetRPM = temp;
         } else {
             turretFlywheel.setPower(OFF);
         }
