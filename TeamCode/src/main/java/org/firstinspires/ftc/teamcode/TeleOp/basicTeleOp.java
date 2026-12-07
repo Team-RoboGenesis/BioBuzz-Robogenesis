@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-@TeleOp(name = "basic_TeleOp11/28DAFIFTH")
+@TeleOp(name = "basic_TeleOp")
 public class basicTeleOp extends OpMode {
     // constants
     private final double OFF = 0;
@@ -49,7 +49,7 @@ public class basicTeleOp extends OpMode {
     private final double INTAKEPOWER = 1;
     private final double MOTORTICKSPERORTATION = 28;
     private final double TICKS_PER_TURRET_ROTATION = 1436;
-    private final double shootingRPM = 3225; // TODO: get real value
+    private final double shootingRPM = 3425; // TODO: get real value change to 3425
     //Old value 3450
     private final double armDownPos = 0.41;
     private final double armUpPos = 0;
@@ -213,7 +213,7 @@ public class basicTeleOp extends OpMode {
 
         // make PIDFs
         // make flywheel PIDF
-        double p = 0.0007;
+        double p = 0.0011;
         double i = 0;
         double d = 0;
         double f = 0.0002002;
@@ -430,8 +430,8 @@ public class basicTeleOp extends OpMode {
         double motorPower = 0;
         if (flywheelPidfEnabled) {
             temp = targetRPM;
-            targetRPM = targetRPM + 400 * (13 - voltageSensor.getVoltage());
             motorPower = flywheelPidf.tick(targetRPM, motorCurrentRPM, dt);
+            motorPower = motorPower + 0.1 * (13 - voltageSensor.getVoltage());
             telemetry.addData("attempted power", motorPower);
             motorPower = Math.max(OFF, Math.min(ON, motorPower));
             turretFlywheel.setPower(motorPower);
